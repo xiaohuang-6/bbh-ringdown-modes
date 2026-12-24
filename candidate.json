@@ -1,0 +1,76 @@
+{
+  "schema": "pc-candidate-v1",
+  "problem_id": "PC-007555",
+  "title": "Time-dependent excitation of ringdown modes in comparable-mass mergers",
+  "status": "partially_resolved",
+  "contribution_type": "zerilli_moncrief_calibration_audit_and_source_term_root_cause_isolation",
+  "arithmetic": "pure_python_stdlib_rk4_wronskian_and_leaver_cf_zero_external_dependencies",
+  "calibration_audit": {
+    "dataset": "results_0.json.gz",
+    "r0": 7.9456,
+    "rows_verified": 108,
+    "max_rel_identity_error": 4.86e-11,
+    "matched_sigma_pairs_xobs_450": {
+      "sigma_0.125": {
+        "l2_rel_diff": 2.85e-8,
+        "l3_rel_diff": 8.22e-8,
+        "l4_rel_diff": 1.12e-7
+      },
+      "sigma_0.250": {
+        "l2_rel_diff": 1.09e-7,
+        "l3_rel_diff": 3.63e-7,
+        "l4_rel_diff": 5.39e-7
+      }
+    },
+    "modes": {
+      "l2": {
+        "martel_ref": 1.7051e-4,
+        "td_finest_dx0.04_xobs450": 1.44942468e-4,
+        "td_rel": -0.14995,
+        "sigma2_extrap_rel": -0.15000,
+        "fd_green_ri": 1.44590087e-4,
+        "fd_over_td_minus_1": -0.0024,
+        "fd_green_strict_r0_rel": -0.19746
+      },
+      "l3": {
+        "martel_ref": 2.5432e-5,
+        "td_finest_dx0.04_xobs450": 2.31374780e-5,
+        "td_rel": -0.09022,
+        "sigma2_extrap_rel": -0.09038,
+        "fd_green_ri": 2.30553135e-5,
+        "fd_over_td_minus_1": -0.0036,
+        "fd_green_strict_r0_rel": -0.10532
+      },
+      "l4": {
+        "martel_ref": 4.7080e-6,
+        "td_finest_dx0.04_xobs450": 4.43586129e-6,
+        "td_rel": -0.05780,
+        "sigma2_extrap_rel": -0.05812,
+        "fd_green_ri": 4.42189175e-6,
+        "fd_over_td_minus_1": -0.0031,
+        "fd_green_strict_r0_rel": -0.06535
+      }
+    },
+    "root_cause": "Coded distributional source term add_source (solve.cpp lines 247-254): grid-point evaluation r=g.r[i] inside delta' shifts effective delta coefficient by -d(pref*Fc)/dr*, combined with an unverified Gc normalization relative to Martel (2004) / Martel-Poisson (2005).",
+    "plunge_amplitudes_claimed": false,
+    "comparable_mass_Clmn_derived": false
+  },
+  "verification": {
+    "command": "PYTHONDONTWRITEBYTECODE=1 sh verify.sh",
+    "check_output_sha256": "002056a21e80f0887241e57c264f3f66c5ef7e437cfea8707c497b8f07562d15",
+    "byte_identical_two_runs": true,
+    "tamper_tests_rejected": 10,
+    "tamper_tests_total": 10
+  },
+  "literature_references": [
+    "https://arxiv.org/abs/2410.14414",
+    "https://arxiv.org/abs/2506.21668",
+    "https://arxiv.org/abs/2605.16492",
+    "https://arxiv.org/abs/2604.15431",
+    "https://arxiv.org/abs/2611.31381",
+    "https://doi.org/10.1088/1361-6382/ae59e2",
+    "https://arxiv.org/abs/gr-qc/0311017",
+    "https://arxiv.org/abs/gr-qc/0502028",
+    "https://doi.org/10.1098/rspa.1985.0119"
+  ]
+}

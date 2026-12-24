@@ -1,0 +1,18 @@
+{
+  "schema": "pc-data-manifest-v1",
+  "problem_id": "PC-007555",
+  "artifacts": {
+    "problem.json.gz": {
+      "sha256": "86e069d83e04ee4354d4f11fdf8f4ff902f44b158a7e9cb4326efd676ffc28d4",
+      "bytes": 1599
+    },
+    "solve.cpp.gz": {
+      "sha256": "831422eece5100ce487fb54a046290f6f0f56a4b442e686bacfad5439ead44d6",
+      "bytes": 10007
+    },
+    "results_0.json.gz": {
+      "sha256": "40d7d26bbfa31d9ee91ec5acf0244ac0e8ac105586c9a05641cb3765f8914556",
+      "bytes": 1951
+    }
+  }
+}
